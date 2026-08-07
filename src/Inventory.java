@@ -63,7 +63,7 @@ public class Inventory {
     // what should be the pramters of this one
     public boolean updateSku(ClothingProduct product, SKU variant,
                              Size size, Color color, double price,
-                             int quantity, String brand) {
+                             int quantity, String brand) throws  InvalidQuantityException {
         if (!product.getVariants().contains(variant)) {
             return false;
         }

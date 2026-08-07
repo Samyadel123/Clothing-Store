@@ -5,6 +5,8 @@ import java.util.List;
 public class ClothingProduct {
     private String name;
     private Category category;
+    //TODO:add ID row using UUID
+
     // list of SKU
     private List<SKU> variants = new ArrayList<>();
 

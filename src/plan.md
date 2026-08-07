@@ -71,5 +71,5 @@ These belong to Phase 2+ of the Java roadmap. Pulling them in early is scope cre
 *(Fill in as milestones are completed — one line per miss/correction, per the study method.)*
 
 | Milestone | Date | What I got wrong | Fix |
-|---|---|---|---|
-| | | | |
+|-----------|---|---|---|
+|        | | | |
