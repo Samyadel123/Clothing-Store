@@ -13,7 +13,11 @@ public class ClothingProduct {
         variants.add(variant);
         variant.setProduct(this);
     }
-
+    // inside ClothingProduct
+    public void removeVariant(SKU variant) {
+        variants.remove(variant);
+        variant.setProduct(null);
+    }
     public ClothingProduct(String name, Category category) {
         this.name = name;
         this.category = category;
@@ -39,4 +43,10 @@ public class ClothingProduct {
         return Collections.unmodifiableList(variants);
     }
 
+    public void clearVariants() {
+        for (SKU sku : variants) {
+            sku.setProduct(null);
+        }
+        variants.clear();
+    }
 }
