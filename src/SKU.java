@@ -1,3 +1,5 @@
+import java.util.UUID;
+
 public class SKU {
     private Size size;
     private Color color;
@@ -6,11 +8,17 @@ public class SKU {
     private int quantity;
     private ClothingProduct product;
     //TODO:make a refactor on price use intilija not hard code
+    private final UUID id;
     public ClothingProduct getProduct() {
         return product;
     }
 
+    public UUID getId() {
+        return id;
+    }
+
     public SKU(Color color, Size size, String brand, double price, int quantity) throws InvalidQuantityException {
+        this.id = UUID.randomUUID();
         this.color = color;
         this.size = size;
         this.brand = brand;
@@ -20,6 +28,24 @@ public class SKU {
         } else {
             throw new InvalidQuantityException("not enogh quantuty");
         }
+
+    }
+
+    private SKU(UUID id, Size size, Color color, String brand, double price, int quantity) throws InvalidQuantityException {
+        this.id = id;
+        this.size = size;
+        this.color = color;
+        this.brand = brand;
+        this.price = price;
+        if (quantity > 0) {
+            this.quantity = quantity;
+        } else {
+            throw new InvalidQuantityException("not enogh quantuty");
+        }
+    }
+
+    public static SKU fromCsv(UUID id, Size size, Color color, String brand, double price, int quantity) throws InvalidQuantityException {
+        return new SKU(id, size, color, brand, price, quantity);
     }
 
     public Size getSize() {
