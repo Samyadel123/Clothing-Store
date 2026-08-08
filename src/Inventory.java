@@ -1,7 +1,12 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.stream.Collectors;
 
 public class Inventory {
+
+    //TODO:Refactor this code so it use the Repo of products
+    //NOTE: the Inventory dosn't care about how the Products are beaning handled (in memory,CSV,DB)
     private List<ClothingProduct> products = new ArrayList<>();
 
 

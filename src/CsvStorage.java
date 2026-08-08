@@ -6,7 +6,6 @@ import java.util.UUID;
 
 public class CsvStorage {
 
-
     public void saveProducts(List<ClothingProduct> products, String filePath) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             for (ClothingProduct product : products) {
